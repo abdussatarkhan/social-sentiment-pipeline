@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """
 Shared Utilities Module
 Real-Time Social Listening & Brand Sentiment Pipeline
@@ -23,15 +25,27 @@ from functools import wraps
 from pathlib import Path
 import yaml
 
-# Database & Search
-import psycopg2
-from psycopg2 import pool
+# Database & Search (optional infrastructure dependencies in lightweight unit-test environments)
+try:
+    import psycopg2
+    from psycopg2 import pool
+except ImportError:
+    psycopg2 = None
+    pool = None
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from elasticsearch import Elasticsearch
 
-# Kafka
-from kafka import KafkaProducer, KafkaConsumer
+try:
+    from elasticsearch import Elasticsearch
+except ImportError:
+    Elasticsearch = None
+
+try:
+    from kafka import KafkaProducer, KafkaConsumer
+except ImportError:
+    KafkaProducer = None
+    KafkaConsumer = None
 
 # -----------------------------------------------------------------------------
 # 1. Base Configuration & Paths
